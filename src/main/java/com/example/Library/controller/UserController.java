@@ -20,4 +20,10 @@ public class UserController {
         userService.register(name, surname, username, password);
         return "redirect:/login";
     }
+
+    @PostMapping("/login")
+    public String loginUser(@RequestParam String username, @RequestParam String password){
+        userService.login(username, password);
+        return "redirect:/profile";
+    }
 }
